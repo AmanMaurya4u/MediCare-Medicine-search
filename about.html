@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="prescription.html" class="nav-link">Prescription Demo</a>
+        <a href="about.html" class="nav-link active">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <a href="my-orders.html" class="icon-btn"><span>📦</span><span class="btn-label">My Orders</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>About Us</span></div>
+      <h1 class="page-title">About MediCare</h1>
+      <p class="page-description">An Innovative TA academic web development demonstration for modern healthcare e-commerce UX.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="two-col-layout">
+        <div class="surface-card">
+          <h2>Project Purpose &amp; Scope</h2>
+          <p>
+            <strong>MediCare – Smart Online Medicine &amp; Healthcare Store</strong> is built as an academic frontend demonstration showcasing responsive healthcare e-commerce workflows using HTML5, CSS3, ES6+ JavaScript, jQuery AJAX, JSON data modeling, and LocalStorage persistence.
+          </p>
+          <p>
+            Visitors can browse 34 non-prescription healthcare essentials across 8 organized categories, perform debounced live searches, inspect detailed product specifications, manage a persistent cart and wishlist, test a simulated prescription document preview, and place demo orders with unique generated Order IDs and 5-stage tracking.
+          </p>
+          <h3 style="margin-top:20px;">Safety &amp; Academic Boundaries</h3>
+          <ul style="list-style:disc;padding-left:20px;color:var(--color-text-secondary);display:grid;gap:6px;">
+            <li>No real medicines are dispensed or shipped.</li>
+            <li>Prescription-only medicines are excluded from purchase.</li>
+            <li>The prescription upload module is a browser-memory UI demo only.</li>
+            <li>No medical diagnosis, treatment advice, or dosage guidance is provided.</li>
+            <li>No real financial transactions, card details, or UPI PINs are collected.</li>
+          </ul>
+        </div>
+        <div class="surface-card">
+          <h3>Technical Highlights</h3>
+          <ul style="display:grid;gap:12px;">
+            <li><strong>Dynamic AJAX + JSON:</strong> Products and categories load asynchronously via <code>$.ajax()</code> and <code>$.getJSON()</code>.</li>
+            <li><strong>Centralized Persistence:</strong> Resilient LocalStorage handling with corruption recovery for cart, wishlist, orders, and profile.</li>
+            <li><strong>Accessible Design System:</strong> Clean healthcare green &amp; white palette, semantic landmarks, and responsive grids.</li>
+            <li><strong>Optional Local Admin Demo:</strong> Manage catalog overrides, stock, and simulated order statuses with analytics charts.</li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a href="shop.html" class="btn btn-primary btn-block">Explore the Healthcare Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="contact.html" style="color:#DCFCE7;">Contact Us</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
