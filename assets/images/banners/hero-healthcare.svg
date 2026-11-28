@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <rect width="520" height="340" rx="22" fill="#F0FDF4"/>
+  <circle cx="410" cy="90" r="85" fill="#DCFCE7"/>
+  <circle cx="110" cy="270" r="70" fill="#DBEAFE" fill-opacity="0.7"/>
+  <rect x="64" y="64" width="230" height="212" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="2"/>
+  <rect x="92" y="92" width="60" height="60" rx="14" fill="#15803D"/>
+  <path d="M122 106 V138 M106 122 H138" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <rect x="168" y="98" width="100" height="14" rx="7" fill="#17211B" fill-opacity="0.85"/>
+  <rect x="168" y="122" width="76" height="10" rx="5" fill="#647067" fill-opacity="0.45"/>
+  <rect x="92" y="176" width="176" height="34" rx="10" fill="#F8FAF9" stroke="#E2E8E4"/>
+  <circle cx="112" cy="193" r="8" fill="#2563EB"/>
+  <rect x="130" y="188" width="110" height="10" rx="5" fill="#CBD5CE"/>
+  <rect x="92" y="222" width="176" height="34" rx="10" fill="#DCFCE7"/>
+  <text x="180" y="244" font-family="sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">Verified Demo Catalog</text>
+  <rect x="322" y="96" width="144" height="160" rx="18" fill="#FFFFFF" stroke="#E2E8E4" stroke-width="2"/>
+  <rect x="344" y="120" width="100" height="64" rx="10" fill="#EFF6FF"/>
+  <path d="M362 152 L380 152 L388 134 L400 170 L410 144 L418 152 L430 152" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="344" y="200" width="100" height="12" rx="6" fill="#DCFCE7"/>
+  <rect x="344" y="222" width="72" height="10" rx="5" fill="#E2E8E4"/>
+</svg>

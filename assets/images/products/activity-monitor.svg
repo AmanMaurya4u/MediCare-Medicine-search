@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" fill="none">
+  <rect width="240" height="190" rx="16" fill="#F0FDF4"/>
+  <circle cx="120" cy="96" r="68" fill="#FFFFFF" fill-opacity="0.72"/>
+  
+        <rect x="104" y="42" width="32" height="116" rx="14" fill="#1E293B"/>
+        <rect x="98" y="68" width="44" height="64" rx="12" fill="#0F172A" stroke="#15803D" stroke-width="3"/>
+        <text x="120" y="98" font-family="monospace" font-size="11" font-weight="bold" fill="#4ADE80" text-anchor="middle">8,420</text>
+        <text x="120" y="112" font-family="sans-serif" font-size="8" fill="#94A3B8" text-anchor="middle">STEPS</text>
+</svg>
