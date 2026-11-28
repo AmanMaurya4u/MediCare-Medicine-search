@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Product Store | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="top-notice-bar">
+    <div class="container top-notice-inner">
+      <span>Academic Frontend Demo: Non-prescription healthcare essentials only.</span>
+      <div class="top-notice-links">
+        <a href="prescription.html">Prescription Demo</a>
+        <a href="profile.html">My Account</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="MediCare Home">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text">
+          <span class="brand-name">MediCare</span>
+          <span class="brand-tagline">Your Health, Our Priority</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <div class="nav-dropdown">
+          <a href="shop.html" class="nav-link">Categories ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="shop.html?category=Medical%20Devices" class="nav-dropdown-item">Medical Devices</a>
+            <a href="shop.html?category=First%20Aid" class="nav-dropdown-item">First Aid</a>
+            <a href="shop.html?category=Personal%20Care" class="nav-dropdown-item">Personal Care</a>
+            <a href="shop.html?category=Baby%20Care" class="nav-dropdown-item">Baby Care</a>
+            <a href="shop.html?category=Wellness" class="nav-dropdown-item">Wellness</a>
+            <a href="shop.html?category=Healthcare%20Essentials" class="nav-dropdown-item">Healthcare Essentials</a>
+            <a href="shop.html?category=Fitness%20%26%20Monitoring" class="nav-dropdown-item">Fitness &amp; Monitoring</a>
+            <a href="shop.html?category=Mobility%20%26%20Support" class="nav-dropdown-item">Mobility &amp; Support</a>
+          </div>
+        </div>
+        <a href="prescription.html" class="nav-link">Prescription Demo</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <form id="headerSearchForm" class="header-search" role="search">
+        <span class="header-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="header-search-input" placeholder="Search products..." aria-label="Search products" />
+        <button type="submit" class="header-search-btn" aria-label="Search">→</button>
+      </form>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <a href="my-orders.html" class="icon-btn" aria-label="My Orders"><span>📦</span><span class="btn-label">My Orders</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="prescription.html" class="nav-link">Prescription Demo</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Healthcare Product Store</span></div>
+      <h1 class="page-title">Healthcare Product Store</h1>
+      <p class="page-description">Search, filter by category, check stock availability, and sort our sample healthcare catalog in real time.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container shop-layout">
+      <aside class="filter-sidebar" aria-label="Product Filters">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <h2 style="font-size:1.1rem;margin:0;">Filters</h2>
+          <button type="button" id="sidebarResetBtn" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-heading">Categories</div>
+          <div id="categoryFilterList" class="filter-option-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-heading">Availability</div>
+          <select id="availabilitySelect" class="form-select" aria-label="Filter by availability">
+            <option value="all">All Products</option>
+            <option value="in-stock">In Stock Only</option>
+            <option value="out-of-stock">Out of Stock</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-heading">Price Range</div>
+          <select id="priceRangeSelect" class="form-select" aria-label="Filter by price bracket" style="margin-bottom:12px;">
+            <option value="all">All Prices</option>
+            <option value="under-100">Under ₹100</option>
+            <option value="100-500">₹100 – ₹500</option>
+            <option value="500-1000">₹500 – ₹1,000</option>
+            <option value="above-1000">Above ₹1,000</option>
+          </select>
+
+          <label for="priceSlider" class="form-label" style="display:flex;justify-content:space-between;">
+            <span>Max Price Slider</span>
+            <span id="priceSliderVal">₹2,000</span>
+          </label>
+          <input type="range" id="priceSlider" min="50" max="2000" step="50" value="2000" style="width:100%;" />
+        </div>
+      </aside>
+
+      <section>
+        <div class="shop-toolbar">
+          <div class="shop-search-wrap">
+            <input type="search" id="shopSearchInput" placeholder="Search by product name, brand, category, or keyword..." aria-label="Search store products" />
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">×</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="shopLoadingIndicator" class="badge badge-blue" style="display:none;">Searching...</span>
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <select id="sortSelect" class="form-select" style="width:auto;min-width:190px;">
+              <option value="featured">Sort: Featured Products</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="resultsCountText" class="text-muted" style="font-size:0.88rem;margin-bottom:14px;">Loading catalog...</div>
+        <div id="shopProductsGrid" class="product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <strong>Academic Disclaimer:</strong> MediCare is an academic frontend demonstration project. Sample products and prices are illustrative only.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MediCare Academic Project</span>
+        <span><a href="index.html" style="color:#DCFCE7;">Home</a> · <a href="cart.html" style="color:#DCFCE7;">Cart</a> · <a href="my-orders.html" style="color:#DCFCE7;">My Orders</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>

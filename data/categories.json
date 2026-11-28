@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Medical Devices",
+    "slug": "medical-devices",
+    "description": "Home health monitoring instruments including thermometers, BP monitors, and oximeters.",
+    "image": "assets/images/categories/medical-devices.svg",
+    "product_count": 5
+  },
+  {
+    "id": 2,
+    "name": "First Aid",
+    "slug": "first-aid",
+    "description": "Bandages, cotton rolls, medical tapes, and ready-to-use home first aid kits.",
+    "image": "assets/images/categories/first-aid.svg",
+    "product_count": 5
+  },
+  {
+    "id": 3,
+    "name": "Personal Care",
+    "slug": "personal-care",
+    "description": "Daily hygiene essentials, sanitizers, protective masks, and gentle skin care.",
+    "image": "assets/images/categories/personal-care.svg",
+    "product_count": 5
+  },
+  {
+    "id": 4,
+    "name": "Baby Care",
+    "slug": "baby-care",
+    "description": "Gentle wipes, baby lotions, shampoos, and soft daily baby care supplies.",
+    "image": "assets/images/categories/baby-care.svg",
+    "product_count": 5
+  },
+  {
+    "id": 5,
+    "name": "Wellness",
+    "slug": "wellness",
+    "description": "Comfort care items including hot water bags, heating pads, eye masks, and organizers.",
+    "image": "assets/images/categories/wellness.svg",
+    "product_count": 5
+  },
+  {
+    "id": 6,
+    "name": "Healthcare Essentials",
+    "slug": "healthcare-essentials",
+    "description": "Protective gloves, surgical masks, aprons, and safety goggles for hygiene care.",
+    "image": "assets/images/categories/healthcare-essentials.svg",
+    "product_count": 4
+  },
+  {
+    "id": 7,
+    "name": "Fitness & Monitoring",
+    "slug": "fitness-and-monitoring",
+    "description": "Activity monitors, resistance bands, and non-contact home monitoring tools.",
+    "image": "assets/images/categories/fitness-and-monitoring.svg",
+    "product_count": 3
+  },
+  {
+    "id": 8,
+    "name": "Mobility & Support",
+    "slug": "mobility-and-support",
+    "description": "Support braces and everyday mobility aids designed for comfort and stability.",
+    "image": "assets/images/categories/mobility-and-support.svg",
+    "product_count": 3
+  }
+]

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Upload (Demo) | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="prescription.html" class="nav-link active">Prescription Demo</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <a href="my-orders.html" class="icon-btn"><span>📦</span><span class="btn-label">My Orders</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Prescription Upload (Demo)</span></div>
+      <h1 class="page-title">Prescription Upload Interface (Demo Only)</h1>
+      <p class="page-description">Simulated file validation and preview workflow for academic demonstration.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container" style="max-width:780px;">
+      <div class="alert alert-warning" style="margin-bottom:20px;">
+        <div>
+          <strong>Academic Restriction Notice:</strong> This page is a frontend UI demonstration only. Do not upload real patient records. Selected files are never saved to LocalStorage, never uploaded to any server, never medically verified, and prescription-only medicines are not sold on this platform.
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div id="prescriptionDropzone" class="dropzone">
+          <div style="font-size:2.2rem;margin-bottom:10px;">📄</div>
+          <h2 style="font-size:1.25rem;margin-bottom:6px;">Drag &amp; Drop a Sample Document Here</h2>
+          <p class="text-muted" style="margin-bottom:16px;">Supported demo formats: JPG, JPEG, PNG, PDF (Maximum 5 MB)</p>
+          <input type="file" id="prescriptionFileInput" accept=".jpg,.jpeg,.png,.pdf" class="sr-only" aria-label="Select sample prescription document" />
+          <button type="button" id="chooseFileBtn" class="btn btn-primary">Choose Sample File</button>
+        </div>
+
+        <div id="prescriptionError" class="alert alert-error" style="display:none;margin-top:16px;"></div>
+
+        <div id="prescriptionPreviewCard" style="display:none;margin-top:20px;padding:16px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-bg);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <strong id="previewFileName">sample.png</strong>
+              <div id="previewFileMeta" class="text-muted" style="font-size:0.84rem;"></div>
+            </div>
+            <button type="button" id="removeFileBtn" class="btn btn-danger-outline btn-sm">Remove File</button>
+          </div>
+          <div id="previewThumb"></div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" id="simulateUploadBtn" class="btn btn-primary btn-lg" disabled>Simulate Demo Submission</button>
+          <a href="shop.html" class="btn btn-outline btn-lg">Browse Non-Prescription Store</a>
+        </div>
+
+        <div id="prescriptionStatusBanner" class="alert alert-success" style="display:none;margin-top:18px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>Academic Disclaimer:</strong> No prescription files are stored or transmitted. UI demonstration only.</div>
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="index.html" style="color:#DCFCE7;">Home</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/prescription.js"></script>
+</body>
+</html>

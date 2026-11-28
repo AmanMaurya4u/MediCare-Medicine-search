@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile &amp; Dashboard | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+        <a href="admin.html" class="nav-link">Admin Demo</a>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>User Profile</span></div>
+        <h1 class="page-title">Customer Dashboard (Local Demo)</h1>
+      </div>
+      <span id="demoAuthBadge" class="badge badge-green">Signed In (Local Demo)</span>
+    </div>
+  </section>
+
+  <main class="section-sm" id="profilePageContainer">
+    <div class="container">
+      <div class="alert alert-info" style="margin-bottom:20px;">
+        <span>Simulated Account Notice: Profile data and login state are stored locally in browser LocalStorage for academic demonstration only and do not represent secure authentication.</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Orders</div><div id="statTotalOrders" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Pending Orders</div><div id="statPendingOrders" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Completed Orders</div><div id="statCompletedOrders" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Wishlist Count</div><div id="statWishlistCount" class="stat-value">0</div></div>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filter-sidebar">
+          <h2 style="font-size:1.05rem;margin-bottom:12px;">Account Navigation</h2>
+          <div class="filter-option-list">
+            <a href="profile.html" class="filter-chip-btn active">My Profile</a>
+            <a href="my-orders.html" class="filter-chip-btn">My Orders</a>
+            <a href="wishlist.html" class="filter-chip-btn">Wishlist</a>
+            <a href="cart.html" class="filter-chip-btn">Cart</a>
+            <button type="button" id="demoLogoutBtn" class="btn btn-danger-outline btn-sm" style="margin-top:8px;">Logout (Demo)</button>
+          </div>
+        </aside>
+
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <section class="surface-card">
+            <h2 style="font-size:1.25rem;margin-bottom:16px;">Profile Details</h2>
+            <form id="profileForm">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="profileName" class="form-label">Customer Name</label>
+                  <input type="text" id="profileName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="profileEmail" class="form-label">Email Address</label>
+                  <input type="email" id="profileEmail" class="form-control" required />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="profileMobile" class="form-label">Mobile Number</label>
+                  <input type="tel" id="profileMobile" class="form-control" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                  <label for="profilePincode" class="form-label">PIN Code</label>
+                  <input type="text" id="profilePincode" class="form-control" maxlength="6" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profileAddress" class="form-label">Delivery Address</label>
+                <input type="text" id="profileAddress" class="form-control" />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="profileCity" class="form-label">City</label>
+                  <input type="text" id="profileCity" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="profileState" class="form-label">State</label>
+                  <input type="text" id="profileState" class="form-control" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Demo Profile</button>
+            </form>
+          </section>
+
+          <section class="surface-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <h2 style="font-size:1.25rem;margin:0;">Recent Orders</h2>
+              <a href="my-orders.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div id="recentOrdersList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="index.html" style="color:#DCFCE7;">Home</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

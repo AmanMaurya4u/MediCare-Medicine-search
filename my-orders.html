@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="prescription.html" class="nav-link">Prescription Demo</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <a href="my-orders.html" class="icon-btn active"><span>📦</span><span class="btn-label">My Orders</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>My Orders</span></div>
+      <h1 class="page-title">My Demo Orders</h1>
+      <p class="page-description">View your saved demo orders and inspect simulated tracking details.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="shop-toolbar">
+        <div><strong>Filter Orders by Status</strong></div>
+        <select id="orderFilterSelect" class="form-select" style="width:auto;min-width:210px;" aria-label="Filter orders by status">
+          <option value="All">All Orders</option>
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled (Demo)">Cancelled (Demo)</option>
+        </select>
+      </div>
+      <div id="myOrdersContainer"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>Academic Disclaimer:</strong> Orders shown here are stored locally in your browser for demonstration purposes.</div>
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="shop.html" style="color:#DCFCE7;">Continue Shopping</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>
