@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard (Demo) | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Storefront</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="admin.html" class="nav-link active">Admin Demo</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="resetDemoCatalogBtn" class="btn btn-outline btn-sm">Reset Catalog Overrides</button>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Storefront</a>
+        <a href="admin.html" class="nav-link">Admin Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Admin Dashboard (Local Demo)</span></div>
+      <h1 class="page-title">Admin Management Dashboard (Demo Only)</h1>
+      <p class="page-description">Manage local demo products, stock, featured flags, and simulated order statuses.</p>
+    </div>
+  </section>
+
+  <main class="section-sm" id="adminDashboardRoot">
+    <div class="container">
+      <div class="alert alert-warning" style="margin-bottom:20px;">
+        <span>Academic Local Demo Notice: All changes on this panel modify browser LocalStorage only and do not represent secure server-side administration.</span>
+      </div>
+
+      <div class="admin-stats-6">
+        <div class="stat-card"><div class="stat-label">Total Products</div><div id="adminTotalProducts" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Orders</div><div id="adminTotalOrders" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Customers</div><div id="adminTotalCustomers" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Demo Revenue</div><div id="adminTotalRevenue" class="stat-value">₹0</div></div>
+        <div class="stat-card"><div class="stat-label">Pending Orders</div><div id="adminPendingOrders" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Completed Orders</div><div id="adminCompletedOrders" class="stat-value">0</div></div>
+      </div>
+
+      <div class="admin-charts-grid">
+        <div class="chart-card">
+          <h3>Category-wise Product Distribution</h3>
+          <div class="chart-box"><canvas id="catChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Order Status Distribution</h3>
+          <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Monthly Demo Order Totals</h3>
+          <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="adminProductsTab">Product Management</button>
+        <button type="button" class="admin-tab-btn" data-tab="adminOrdersTab">Order Management</button>
+      </div>
+
+      <section id="adminProductsTab" class="admin-panel-section active">
+        <div class="surface-card" style="margin-bottom:20px;">
+          <h2 style="font-size:1.15rem;margin-bottom:14px;">Add New Demo Product</h2>
+          <form id="addProductForm" class="form-grid-2">
+            <div class="form-group">
+              <label for="newProdName" class="form-label">Product Name *</label>
+              <input type="text" id="newProdName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="newProdBrand" class="form-label">Brand</label>
+              <input type="text" id="newProdBrand" class="form-control" placeholder="e.g., MediSense" />
+            </div>
+            <div class="form-group">
+              <label for="newProdCategory" class="form-label">Category</label>
+              <select id="newProdCategory" class="form-select">
+                <option>Medical Devices</option>
+                <option>First Aid</option>
+                <option>Personal Care</option>
+                <option>Baby Care</option>
+                <option>Wellness</option>
+                <option>Healthcare Essentials</option>
+                <option>Fitness &amp; Monitoring</option>
+                <option>Mobility &amp; Support</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newProdUnit" class="form-label">Unit / Pack Size</label>
+              <input type="text" id="newProdUnit" class="form-control" placeholder="1 Pack" />
+            </div>
+            <div class="form-group">
+              <label for="newProdPrice" class="form-label">Price (₹)</label>
+              <input type="number" id="newProdPrice" class="form-control" min="1" value="199" required />
+            </div>
+            <div class="form-group">
+              <label for="newProdStock" class="form-label">Stock</label>
+              <input type="number" id="newProdStock" class="form-control" min="0" value="15" required />
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:8px;">
+              <input type="checkbox" id="newProdFeatured" />
+              <label for="newProdFeatured" style="font-weight:600;">Mark as Featured</label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Add Demo Product</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="adminOrdersTab" class="admin-panel-section">
+        <div class="shop-toolbar">
+          <input type="search" id="adminOrderSearch" class="form-control" placeholder="Search by Order ID or Customer Name..." style="max-width:340px;" />
+          <select id="adminOrderFilter" class="form-select" style="width:auto;min-width:210px;">
+            <option value="All">All Statuses</option>
+            <option value="Order Placed">Order Placed</option>
+            <option value="Order Confirmed">Order Confirmed</option>
+            <option value="Preparing Your Order">Preparing Your Order</option>
+            <option value="Ready for Delivery">Ready for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled (Demo)">Cancelled (Demo)</option>
+          </select>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Update Status</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="index.html" style="color:#DCFCE7;">Return to Storefront</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
