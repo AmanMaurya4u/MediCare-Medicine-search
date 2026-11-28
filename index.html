@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare – Smart Online Medicine &amp; Healthcare Store</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="top-notice-bar">
+    <div class="container top-notice-inner">
+      <span>Academic Frontend Demo: Non-prescription healthcare essentials only. No real dispensing or payments.</span>
+      <div class="top-notice-links">
+        <a href="prescription.html">Prescription Demo</a>
+        <a href="profile.html">My Account</a>
+        <a href="admin.html">Admin Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="MediCare Home">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text">
+          <span class="brand-name">MediCare</span>
+          <span class="brand-tagline">Your Health, Our Priority</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <div class="nav-dropdown">
+          <a href="shop.html" class="nav-link" aria-haspopup="true">Categories ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="shop.html?category=Medical%20Devices" class="nav-dropdown-item">Medical Devices</a>
+            <a href="shop.html?category=First%20Aid" class="nav-dropdown-item">First Aid</a>
+            <a href="shop.html?category=Personal%20Care" class="nav-dropdown-item">Personal Care</a>
+            <a href="shop.html?category=Baby%20Care" class="nav-dropdown-item">Baby Care</a>
+            <a href="shop.html?category=Wellness" class="nav-dropdown-item">Wellness</a>
+            <a href="shop.html?category=Healthcare%20Essentials" class="nav-dropdown-item">Healthcare Essentials</a>
+            <a href="shop.html?category=Fitness%20%26%20Monitoring" class="nav-dropdown-item">Fitness &amp; Monitoring</a>
+            <a href="shop.html?category=Mobility%20%26%20Support" class="nav-dropdown-item">Mobility &amp; Support</a>
+          </div>
+        </div>
+        <a href="shop.html" class="nav-link">Healthcare Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <form id="headerSearchForm" class="header-search" role="search">
+        <span class="header-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="header-search-input" placeholder="Search devices, first aid, care..." aria-label="Search healthcare products" />
+        <button type="submit" class="header-search-btn" aria-label="Search">→</button>
+      </form>
+
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <span>♡</span><span class="btn-label">Wishlist</span>
+          <span class="count-badge js-wishlist-count is-zero">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Shopping Cart">
+          <span>🛒</span><span class="btn-label">Cart</span>
+          <span class="count-badge js-cart-count is-zero">0</span>
+        </a>
+        <a href="my-orders.html" class="icon-btn" aria-label="My Orders">
+          <span>📦</span><span class="btn-label">My Orders</span>
+        </a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <form id="mobileSearchForm" class="hero-search-box" style="margin-bottom:8px;">
+        <input type="search" placeholder="Search healthcare products..." aria-label="Mobile search" />
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      </form>
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop &amp; Healthcare Products</a>
+        <a href="prescription.html" class="nav-link">Prescription Upload (Demo)</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+        <a href="cart.html" class="nav-link">Shopping Cart</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <a href="profile.html" class="nav-link">User Profile</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link">Admin Dashboard (Demo)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Trusted Academic Healthcare Demo</span>
+          <h1 class="hero-title">Your Health, Our Priority.</h1>
+          <p class="hero-subtitle">
+            Discover healthcare essentials and wellness products in one convenient place. Browse organized devices, first aid kits, personal care, and family wellness items.
+          </p>
+
+          <form id="heroSearchForm" class="hero-search-box" role="search">
+            <input type="search" placeholder="Search thermometer, BP monitor, sanitizer, wipes..." aria-label="Search medicines and healthcare products" />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="hero-cta-group">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="#categoriesSection" class="btn btn-outline btn-lg">Explore Categories</a>
+            <a href="prescription.html" class="btn btn-secondary btn-lg">Prescription Demo</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="hero-trust-item">✓ 34+ Non-Prescription Essentials</span>
+            <span class="hero-trust-item">✓ Live AJAX Catalog</span>
+            <span class="hero-trust-item">✓ Simulated Order Tracking</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <img src="assets/images/banners/hero-healthcare.svg" alt="MediCare healthcare catalog illustration" />
+          <div class="hero-promo-strip">
+            <div>
+              <strong>Academic Sample Offer:</strong>
+              <span>Use code <code>HEALTH10</code> at cart for 10% demo savings.</span>
+            </div>
+            <a href="shop.html" class="btn btn-primary btn-sm">Browse</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categoriesSection" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Healthcare Category</h2>
+            <p class="section-subtitle">Click any category to open the store with that filter applied.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline btn-sm">All Categories</a>
+        </div>
+        <div id="homeCategoriesGrid" class="category-grid">
+          <div class="loading-state" style="grid-column:1/-1;"><div class="spinner"></div><p>Loading categories...</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Healthcare Products</h2>
+            <p class="section-subtitle">Dynamically fetched from our JSON product database via AJAX.</p>
+          </div>
+          <a href="shop.html" class="btn btn-primary">View All Products</a>
+        </div>
+        <div id="featuredProductsGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="promo-banner">
+          <div>
+            <span class="badge badge-green" style="margin-bottom:10px;">Academic Sample Collection</span>
+            <h2>Healthcare Essentials, All in One Place.</h2>
+            <p>
+              Explore our sample collection of everyday healthcare products with illustrative academic discounts and transparent demo pricing.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="shop.html" class="btn btn-secondary btn-lg">Explore Store</a>
+              <a href="prescription.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.4);">Try Prescription Upload Demo</a>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:14px;padding:20px;">
+            <div style="font-size:0.85rem;color:#DCFCE7;margin-bottom:6px;">Sample Demo Promo Code</div>
+            <div style="font-size:1.8rem;font-weight:700;letter-spacing:0.06em;margin-bottom:8px;">HEALTH10</div>
+            <div style="font-size:0.85rem;color:#ECFDF5;">Apply in Cart for a 10% simulated academic discount. No real financial transaction occurs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Why Choose MediCare?</h2>
+            <p class="section-subtitle">Designed for clarity, responsive access, and intuitive healthcare discovery.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">1</div>
+            <h3>Convenient Shopping</h3>
+            <p>Browse devices, first aid, and daily care items cleanly from desktop or mobile.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">2</div>
+            <h3>Organized Healthcare Products</h3>
+            <p>Eight clearly structured categories with fast AJAX search and sorting.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">3</div>
+            <h3>Transparent Pricing</h3>
+            <p>Clear sample INR pricing, pack units, and visible item subtotals.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">4</div>
+            <h3>Easy Ordering</h3>
+            <p>Validated demo checkout workflow with instant unique order ID generation.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">5</div>
+            <h3>Simple Order Management</h3>
+            <p>Review saved order history and simulated 5-step delivery tracking anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Four straightforward steps to explore the MediCare academic demonstration.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Browse Products</h3>
+            <p class="text-muted">Filter by category, availability, or price range and inspect full product specs.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Add to Cart</h3>
+            <p class="text-muted">Adjust quantities within demo stock limits with automatic LocalStorage persistence.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Complete Checkout</h3>
+            <p class="text-muted">Enter demo delivery details, choose simulated payment, and place your order.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h3>View Your Demo Order</h3>
+            <p class="text-muted">Receive a unique Order ID and follow the simulated 5-stage tracking timeline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="assets/logo/medicare-logo.svg" alt="MediCare" width="34" height="34" />
+            <span class="footer-brand-name">MediCare</span>
+          </div>
+          <p class="footer-desc">
+            Your Health, Our Priority. An academic frontend healthcare e-commerce demonstration featuring AJAX JSON product discovery, cart persistence, and simulated order tracking.
+          </p>
+          <div class="social-pills">
+            <a href="contact.html" class="social-pill">LinkedIn (Demo)</a>
+            <a href="contact.html" class="social-pill">GitHub (Demo)</a>
+            <a href="contact.html" class="social-pill">X (Demo)</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Healthcare Store</a></li>
+            <li><a href="prescription.html">Prescription Upload (Demo)</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="my-orders.html">My Orders</a></li>
+            <li><a href="profile.html">User Profile</a></li>
+            <li><a href="admin.html">Admin Panel (Demo)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Medical%20Devices">Medical Devices</a></li>
+            <li><a href="shop.html?category=First%20Aid">First Aid</a></li>
+            <li><a href="shop.html?category=Personal%20Care">Personal Care</a></li>
+            <li><a href="shop.html?category=Baby%20Care">Baby Care</a></li>
+            <li><a href="shop.html?category=Wellness">Wellness</a></li>
+            <li><a href="shop.html?category=Healthcare%20Essentials">Healthcare Essentials</a></li>
+            <li><a href="shop.html?category=Fitness%20%26%20Monitoring">Fitness &amp; Monitoring</a></li>
+            <li><a href="shop.html?category=Mobility%20%26%20Support">Mobility &amp; Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact (Demo Placeholders)</h3>
+          <ul class="footer-links">
+            <li>Email: support-demo@medicare.edu</li>
+            <li>Phone: +91 80000 12345 (Demo)</li>
+            <li>Address: Academic Lab Block, Bengaluru</li>
+            <li><a href="about.html">About MediCare Project</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>Academic Disclaimer:</strong> MediCare is an academic web development demonstration project. It does not dispense real medicines, process actual prescriptions, offer medical diagnosis or advice, or process real financial transactions.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MediCare Academic E-Commerce Project. All rights reserved.</span>
+        <span>Built with HTML5, CSS3, ES6+, jQuery AJAX &amp; JSON</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
