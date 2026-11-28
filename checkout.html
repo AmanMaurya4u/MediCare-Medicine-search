@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout (Demo) | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></div>
+      <h1 class="page-title">Demo Checkout</h1>
+      <p class="page-description">Complete your sample delivery details. No real payment or card credentials are collected.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <form id="checkoutForm" novalidate>
+        <div id="checkoutLayout" class="two-col-layout">
+          <div class="surface-card">
+            <h2 style="font-size:1.25rem;margin-bottom:16px;">1. Customer &amp; Delivery Information</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="custName" class="form-label">Full Name *</label>
+                <input type="text" id="custName" class="form-control" required />
+                <div id="custNameError" class="field-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="custMobile" class="form-label">Mobile Number *</label>
+                <input type="tel" id="custMobile" class="form-control" maxlength="10" placeholder="10-digit mobile" required />
+                <div id="custMobileError" class="field-error"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="custEmail" class="form-label">Email Address *</label>
+              <input type="email" id="custEmail" class="form-control" required />
+              <div id="custEmailError" class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="custAddress" class="form-label">Delivery Address *</label>
+              <input type="text" id="custAddress" class="form-control" required />
+              <div id="custAddressError" class="field-error"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="custCity" class="form-label">City *</label>
+                <input type="text" id="custCity" class="form-control" required />
+                <div id="custCityError" class="field-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="custState" class="form-label">State *</label>
+                <input type="text" id="custState" class="form-control" required />
+                <div id="custStateError" class="field-error"></div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="custPincode" class="form-label">PIN Code *</label>
+                <input type="text" id="custPincode" class="form-control" maxlength="6" placeholder="6-digit PIN" required />
+                <div id="custPincodeError" class="field-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="custInstructions" class="form-label">Delivery Instructions (Optional)</label>
+                <input type="text" id="custInstructions" class="form-control" placeholder="e.g., Leave at security desk" />
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--color-border);margin:20px 0;" />
+
+            <h2 style="font-size:1.25rem;margin-bottom:12px;">2. Delivery Option (Demo)</h2>
+            <label class="option-card">
+              <input type="radio" name="deliveryOption" value="standard" checked />
+              <div>
+                <strong>Standard Delivery (Demo)</strong> — ₹49 (Free on orders ₹499+)
+                <div class="text-muted" style="font-size:0.84rem;">Simulated 3–5 business days delivery window.</div>
+              </div>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="deliveryOption" value="express" />
+              <div>
+                <strong>Express Delivery (Demo)</strong> — ₹99
+                <div class="text-muted" style="font-size:0.84rem;">Simulated 1–2 business days priority window.</div>
+              </div>
+            </label>
+
+            <hr style="border:none;border-top:1px solid var(--color-border);margin:20px 0;" />
+
+            <h2 style="font-size:1.25rem;margin-bottom:12px;">3. Payment Option (Demo Selection Only)</h2>
+            <label class="option-card">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery (Demo)" checked />
+              <div>
+                <strong>Cash on Delivery (Demo)</strong>
+                <div class="text-muted" style="font-size:0.84rem;">Simulated COD selection — no real money exchanged.</div>
+              </div>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="paymentMethod" value="UPI (Demo Selection Only)" />
+              <div>
+                <strong>UPI (Demo Selection Only)</strong>
+                <div class="text-muted" style="font-size:0.84rem;">Simulated payment option — no UPI PIN, bank, or card details collected.</div>
+              </div>
+            </label>
+          </div>
+
+          <aside class="surface-card">
+            <h2 style="font-size:1.25rem;margin-bottom:14px;">Order Summary</h2>
+            <div id="checkoutItemsList"></div>
+            <div style="margin-top:12px;">
+              <div class="summary-row"><span>Subtotal</span><strong id="checkoutSubtotal">₹0</strong></div>
+              <div class="summary-row"><span>Delivery Fee</span><strong id="checkoutDeliveryFee">₹0</strong></div>
+              <div id="checkoutDiscountRow" class="summary-row text-primary" style="display:none;">
+                <span>Promo Discount</span><strong id="checkoutDiscount">₹0</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Grand Total</span><span id="checkoutGrandTotal">₹0</span>
+              </div>
+            </div>
+            <button type="submit" id="placeOrderBtn" class="btn btn-primary btn-lg btn-block" style="margin-top:18px;">
+              Place Demo Order
+            </button>
+            <p class="text-muted" style="font-size:0.8rem;margin-top:10px;margin-bottom:0;">
+              By placing this order, you confirm this is an academic frontend demonstration.
+            </p>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer"><strong>Academic Disclaimer:</strong> No real payment is processed and no banking credentials are requested.</div>
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="cart.html" style="color:#DCFCE7;">Return to Cart</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
