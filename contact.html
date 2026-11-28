@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | MediCare</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/medicare-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/logo/medicare-logo.svg" alt="MediCare Logo" />
+        <span class="brand-text"><span class="brand-name">MediCare</span><span class="brand-tagline">Your Health, Our Priority</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="prescription.html" class="nav-link">Prescription Demo</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn"><span>♡</span><span class="btn-label">Wishlist</span><span class="count-badge js-wishlist-count is-zero">0</span></a>
+        <a href="cart.html" class="icon-btn"><span>🛒</span><span class="btn-label">Cart</span><span class="count-badge js-cart-count is-zero">0</span></a>
+        <a href="my-orders.html" class="icon-btn"><span>📦</span><span class="btn-label">My Orders</span></a>
+        <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header-band">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact Us</span></div>
+      <h1 class="page-title">Contact Us (Academic Demo)</h1>
+      <p class="page-description">Reach out regarding the MediCare academic project demonstration.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container two-col-layout">
+      <div class="surface-card">
+        <h2 style="font-size:1.25rem;margin-bottom:14px;">Send a Demo Inquiry</h2>
+        <form id="contactDemoForm">
+          <div class="form-group">
+            <label for="contactName" class="form-label">Your Name *</label>
+            <input type="text" id="contactName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail" class="form-label">Email Address *</label>
+            <input type="email" id="contactEmail" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject" class="form-label">Subject *</label>
+            <input type="text" id="contactSubject" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage" class="form-label">Message *</label>
+            <textarea id="contactMessage" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Demo Message</button>
+        </form>
+        <div id="contactSuccessMsg" class="alert alert-success" style="display:none;margin-top:16px;">
+          <span>Thank you! Your demo message was simulated locally. No external email was sent.</span>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <h2 style="font-size:1.25rem;margin-bottom:14px;">Demo Contact Placeholders</h2>
+        <p><strong>Support Email:</strong> support-demo@medicare.edu</p>
+        <p><strong>Helpline (Placeholder):</strong> +91 80000 12345</p>
+        <p><strong>Academic Lab Address:</strong> Computer Science &amp; Web Engineering Lab, Bengaluru</p>
+        <div class="alert alert-warning" style="margin-top:18px;">
+          <span>Do not submit personal medical symptoms or emergencies here. This is an academic frontend project only.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 MediCare Academic Project</span><a href="index.html" style="color:#DCFCE7;">Home</a></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-fallback.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.jQuery(function ($) {
+      $('#contactDemoForm').on('submit', function (e) {
+        e.preventDefault();
+        $('#contactSuccessMsg').show();
+        window.MediCareApp.showToast('Demo inquiry submitted locally.', 'success');
+        this.reset();
+      });
+    });
+  </script>
+</body>
+</html>
